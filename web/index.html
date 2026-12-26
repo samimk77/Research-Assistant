@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Research Desk</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Research Desk home"><span class="brand-mark">R</span><span>Research<span class="brand-light">Desk</span></span></a>
+      <span class="local-label"><span class="status-dot"></span> LOCAL WORKSPACE</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="sparkle">✳</span> YOUR RESEARCH WORKSPACE</div>
+      <h1>Good research<br><span>starts with a question.</span></h1>
+      <p>Search the web, gather deeper context, and shape it into a clear report.</p>
+    </section>
+
+    <section class="query-card" aria-labelledby="query-title">
+      <div class="card-heading">
+        <div><span class="step-label">NEW RESEARCH</span><h2 id="query-title">What are you curious about?</h2></div>
+        <span class="round-icon" aria-hidden="true">⌕</span>
+      </div>
+      <form id="research-form">
+        <label for="topic">RESEARCH TOPIC</label>
+        <div class="input-wrap"><span aria-hidden="true">⌕</span><input id="topic" name="topic" maxlength="300" placeholder="e.g. How are cities adapting to extreme heat?" required autocomplete="off"></div>
+        <div class="form-footer"><span class="hint">A focused question usually gets the best results.</span><button id="submit-button" type="submit">Start research <span aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+
+    <section id="progress" class="progress-card hidden" aria-live="polite">
+      <div class="progress-head"><span class="spinner"></span><div><strong id="progress-title">Working on your research</strong><p id="progress-copy">This can take a little while.</p></div></div>
+      <div class="stages"><div class="stage active"><span>01</span><b>Search</b></div><div class="stage"><span>02</span><b>Read</b></div><div class="stage"><span>03</span><b>Write</b></div><div class="stage"><span>04</span><b>Review</b></div></div>
+    </section>
+
+    <section id="error" class="error-card hidden" role="alert"></section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="results-heading"><div><span class="step-label">RESEARCH COMPLETE</span><h2>Your research brief</h2></div><button id="new-search" class="text-button" type="button">Start a new search ↗</button></div>
+      <article class="result-panel"><h3><span class="result-icon">✳</span> Final report</h3><div id="report" class="report-body"></div></article>
+      <article class="result-panel"><h3><span class="result-icon review-icon">✓</span> Critic review</h3><div id="feedback" class="report-body"></div></article>
+      <details class="result-panel source-details"><summary>View gathered research</summary><h3>Search results</h3><pre id="search-results"></pre><h3>Scraped content</h3><pre id="scraped-content"></pre></details>
+    </section>
+
+    <footer><span>Research Desk</span><span>Search · Read · Write · Review</span></footer>
+  </main>
+</body>
+</html>
